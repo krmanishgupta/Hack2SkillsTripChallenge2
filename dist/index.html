@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Advisor AI - Explore the World</title>
+    <meta name="description" content="Plan your dream trip dynamically with Trip Advisor AI. Real-time updates, personalized preferences, and seamless itinerary planning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+  <script type="module" crossorigin src="/assets/index-26d92d28.js"></script>
+  <link rel="stylesheet" href="/assets/index-43b8b29e.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌍</span>
+                <div class="logo-text">
+                    <h1>Trip Advisor AI</h1>
+                    <p>Explore the world with Trip Advisor</p>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#planner">Plan Trip</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#reviews">Reviews</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('/assets/bali-3f365be2.png')"></div>
+            <div class="slide" style="background-image: url('/assets/paris-1ad4d9c5.png')"></div>
+        </div>
+        <div class="hero-content">
+            <h2 class="animate-up">Dynamic Planning for the Modern Traveler</h2>
+            <p class="animate-up delay-1">Personalized itineraries with real-time weather, maps, and local insights.</p>
+            <a href="#planner" class="btn-primary animate-up delay-2">Start Planning Now</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="planner" class="planner-section">
+            <div class="container">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Build Your Perfect Itinerary</h3>
+                        <p>Tell us your preferences and we'll handle the rest.</p>
+                    </div>
+                    <form id="trip-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="origin">Where are you starting from?</label>
+                                <select id="origin" name="origin" required>
+                                    <option value="" disabled selected>Select Origin</option>
+                                    <option value="New York">New York, USA</option>
+                                    <option value="London">London, UK</option>
+                                    <option value="Tokyo">Tokyo, Japan</option>
+                                    <option value="Paris">Paris, France</option>
+                                    <option value="Mumbai">Mumbai, India</option>
+                                    <option value="Sydney">Sydney, Australia</option>
+                                    <option value="Dubai">Dubai, UAE</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="destination">Where to?</label>
+                                <input type="text" id="destination" name="destination" list="destination-list" placeholder="Enter Destination" required>
+                                <datalist id="destination-list">
+                                    <option value="Bali, Indonesia">
+                                    <option value="Paris, France">
+                                    <option value="Santorini, Greece">
+                                    <option value="Kyoto, Japan">
+                                    <option value="Swiss Alps, Switzerland">
+                                    <option value="Maldives">
+                                    <option value="Rome, Italy">
+                                    <option value="New York, USA">
+                                    <option value="London, UK">
+                                    <option value="Tokyo, Japan">
+                                    <option value="Mumbai, India">
+                                </datalist>
+                            </div>
+                            <div class="form-group">
+                                <label for="start-date">Start Date</label>
+                                <input type="date" id="start-date" name="start_date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="end-date">End Date</label>
+                                <input type="date" id="end-date" name="end_date" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="preferences">Trip Preferences</label>
+                                <div class="tags-input">
+                                    <label class="tag-checkbox">
+                                        <input type="checkbox" name="preferences" value="luxury"> <span>Luxury</span>
+                                    </label>
+                                    <label class="tag-checkbox">
+                                        <input type="checkbox" name="preferences" value="budget"> <span>Budget</span>
+                                    </label>
+                                    <label class="tag-checkbox">
+                                        <input type="checkbox" name="preferences" value="adventure"> <span>Adventure</span>
+                                    </label>
+                                    <label class="tag-checkbox">
+                                        <input type="checkbox" name="preferences" value="family"> <span>Family</span>
+                                    </label>
+                                    <label class="tag-checkbox">
+                                        <input type="checkbox" name="preferences" value="foodie"> <span>Foodie</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">Generate AI Itinerary</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="itinerary-display" class="itinerary-section hidden">
+            <div class="container">
+                <div class="itinerary-grid">
+                    <div class="itinerary-details">
+                        <div id="itinerary-content">
+                            <!-- AI Content will be injected here -->
+                        </div>
+                    </div>
+                    <div class="itinerary-meta">
+                        <div class="glass-card mini-card">
+                            <h4>Real-time Weather</h4>
+                            <div id="weather-info">
+                                <p>Loading weather data...</p>
+                            </div>
+                        </div>
+                        <div class="glass-card mini-card">
+                            <h4>Local Map</h4>
+                            <div id="map-placeholder" class="map-container">
+                                <div class="map-mockup">
+                                    <span>Map View</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h3 class="section-title">What Our Travelers Say</h3>
+                <div class="reviews-grid">
+                    <div class="review-card glass-card">
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <p>"The AI planning saved me hours! The Bali itinerary was spot on."</p>
+                        <div class="reviewer">- Sarah J.</div>
+                    </div>
+                    <div class="review-card glass-card">
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                        <p>"Real-time updates during my Paris trip were a lifesaver when it rained."</p>
+                        <div class="reviewer">- Michael K.</div>
+                    </div>
+                    <div class="review-card glass-card">
+                        <div class="rating">⭐⭐⭐⭐</div>
+                        <p>"Great experience. The hotel recommendations were perfect."</p>
+                        <div class="reviewer">- Emily R.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>Trip Advisor AI</h3>
+                    <p>Explore the world with Trip Advisor</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Trip Advisor AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
